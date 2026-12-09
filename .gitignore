@@ -1,0 +1,8 @@
+# build output
+/dist/
+# never commit keys, certificates or secrets
+*.pem
+*.key
+*.pass
+*.env
+.DS_Store

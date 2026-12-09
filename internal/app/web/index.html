@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TCP/UDP 端口转发 · 流量中转 | Realm 转发</title>
+  <meta name="description" content="Realm 转发提供 TCP/UDP 端口转发：多台中转服务器同时承载你的规则，每条规则同时转发 TCP 和 UDP，有双栈、仅 IPv4、仅 IPv6 三个入口，改动 1 分钟内生效，不用自己开服务器配置转发。{{if .PriceLine}}{{.PriceLine}}，{{end}}支付宝、微信扫码付款。">
+  <meta name="keywords" content="端口转发,流量转发,TCP转发,UDP转发,端口中转,流量中转,中转服务器">
+{{.Verify}}
+  <link rel="canonical" href="{{.URL}}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1218" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Realm 转发">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="{{.URL}}">
+  <meta property="og:title" content="TCP/UDP 端口转发 · 流量中转 | Realm 转发">
+  <meta property="og:description" content="TCP/UDP 端口转发：多台中转服务器同时转发 TCP 和 UDP，双栈入口，改动 1 分钟内生效。{{if .PriceLine}}{{.PriceLine}}。{{end}}">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TCP/UDP 端口转发 · 流量中转 | Realm 转发">
+  <meta name="twitter:description" content="TCP/UDP 端口转发：多台中转服务器同时转发 TCP 和 UDP，双栈入口，改动 1 分钟内生效。{{if .PriceLine}}{{.PriceLine}}。{{end}}">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232550c8'/%3E%3Cpath d='M9 12.5h13l-4-4M23 19.5H10l4 4' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">{{.JSONLD}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="/" aria-label="Realm 转发 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-bg" width="32" height="32" rx="7"/><path class="bm-fg" d="M9 12.5h13l-4-4M23 19.5H10l4 4"/></svg>
+        <span>Realm 转发</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#features">功能</a>
+        <a href="#steps">使用步骤</a>
+        <a href="#pricing">价格</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="site-actions">
+        <a class="btn btn-ghost btn-login" href="/app/#/login">登录</a>
+        <a class="btn btn-primary" href="/app/#/register">免费注册</a>
+        <details class="site-menu">
+          <summary aria-label="打开菜单">
+            <svg class="od-icon icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="od-icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </summary>
+          <nav class="site-menu-panel" aria-label="菜单">
+            <a href="#features">功能</a>
+            <a href="#steps">使用步骤</a>
+            <a href="#pricing">价格</a>
+            <a href="#faq">常见问题</a>
+            <hr>
+            <a href="/app/#/login">登录面板</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 主视觉 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>TCP/UDP 端口转发 · 流量中转</p>
+          <h1 class="hero-title" id="hero-title">TCP/UDP 端口转发<span class="hero-title-sub">TCP 和 UDP 流量一起转发，不用自己维护中转机</span></h1>
+          <p class="hero-lead">多台中转服务器同时承载你的规则。在 10001–55000 之间挑一个端口，填上目标地址，1 分钟内生效。每条规则同时转发 TCP 和 UDP，并提供双栈、仅 IPv4、仅 IPv6 三个入口。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/app/#/register">免费注册</a>
+            <a class="btn btn-lg" href="/app/#/login">登录面板</a>
+          </div>
+          <ul class="hero-facts">
+            {{if .PriceLine}}<li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{.PriceLine}}</li>{{end}}
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>支付宝、微信扫码付款</li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>包月随时续费，按流量买的流量 30 天有效</li>
+          </ul>
+        </div>
+
+        <figure class="topo" aria-labelledby="topo-cap">
+          <!-- 桌面：横向拓扑 -->
+          <svg class="topo-h" viewBox="0 0 600 340" role="img" aria-labelledby="topo-h-title topo-h-desc">
+            <title id="topo-h-title">转发拓扑示意</title>
+            <desc id="topo-h-desc">入口地址 {{.Entry}}、v6-{{.Entry}} 的端口 23456，经由多台中转服务器转发到目标 203.0.113.24:443；其中一台服务器故障时被自动避开。</desc>
+            <text class="tp-col" x="0" y="16">入口 · 二选一</text>
+            <text class="tp-col" x="262" y="16">中转服务器</text>
+            <text class="tp-col" x="440" y="16">目标</text>
+
+            <!-- 入口 → 服务器 -->
+            <path class="tp-link" d="M196 114 C229 114 229 64 262 64"/>
+            <path class="tp-link" d="M196 114 C229 114 229 164 262 164"/>
+            <path class="tp-link-down" d="M196 114 C229 114 229 264 262 264"/>
+            <path class="tp-link" d="M196 214 C229 214 229 64 262 64"/>
+            <path class="tp-link" d="M196 214 C229 214 229 164 262 164"/>
+            <path class="tp-link-down" d="M196 214 C229 214 229 264 262 264"/>
+
+            <!-- 服务器 → 目标 -->
+            <path class="tp-link-main" d="M386 64 C413 64 413 164 434 164"/>
+            <path class="tp-link-main" d="M386 164 C410 164 410 164 434 164"/>
+            <path class="tp-link-down" d="M386 264 C413 264 413 164 434 164"/>
+            <path class="tp-arrow" d="M433 159 L440 164 L433 169 Z"/>
+
+            <!-- 入口 -->
+            <rect class="tp-box" x="0.5" y="86.5" width="195" height="55" rx="7"/>
+            <text class="tp-label" x="14" y="108">双栈（IPv4 + IPv6）</text>
+            <text class="tp-host" x="14" y="128">{{.Entry}}:23456</text>
+            <rect class="tp-box" x="0.5" y="186.5" width="195" height="55" rx="7"/>
+            <text class="tp-label" x="14" y="208">仅 IPv6</text>
+            <text class="tp-host" x="14" y="228">v6-{{.Entry}}:23456</text>
+
+            <!-- 服务器 -->
+            <rect class="tp-box" x="262.5" y="36.5" width="123" height="55" rx="7"/>
+            <circle class="tp-dot-ok" cx="279" cy="56" r="4"/>
+            <text class="tp-name" x="290" y="60.5">SRV-01</text>
+            <text class="tp-meta-ok" x="275" y="80">在线</text>
+            <rect class="tp-box" x="262.5" y="136.5" width="123" height="55" rx="7"/>
+            <circle class="tp-dot-ok" cx="279" cy="156" r="4"/>
+            <text class="tp-name" x="290" y="160.5">SRV-02</text>
+            <text class="tp-meta-ok" x="275" y="180">在线</text>
+            <rect class="tp-box-down" x="262.5" y="236.5" width="123" height="55" rx="7"/>
+            <circle class="tp-dot-down" cx="279" cy="256" r="4"/>
+            <text class="tp-name" x="290" y="260.5">SRV-03</text>
+            <text class="tp-meta-down" x="275" y="280">故障 · 已避开</text>
+
+            <!-- 目标 -->
+            <rect class="tp-box-accent" x="440.5" y="126.5" width="159" height="75" rx="7"/>
+            <text class="tp-label" x="456" y="150">你的服务器</text>
+            <text class="tp-host" x="456" y="170">203.0.113.24:443</text>
+            <text class="tp-label" x="456" y="189">任意公网地址</text>
+
+            <text class="tp-label" x="0" y="326">TCP 与 UDP 同时转发 · 每条规则限速 1–5000 Mbps</text>
+          </svg>
+
+          <!-- 手机：纵向拓扑 -->
+          <svg class="topo-v" viewBox="0 0 340 470" role="img" aria-labelledby="topo-v-title topo-v-desc">
+            <title id="topo-v-title">转发拓扑示意</title>
+            <desc id="topo-v-desc">入口地址经由多台中转服务器转发到目标地址；其中一台服务器故障时被自动避开。</desc>
+            <text class="tp-col" x="0" y="14">入口 · 二选一</text>
+            <rect class="tp-box" x="0.5" y="24.5" width="339" height="43" rx="7"/>
+            <text class="tp-label" x="14" y="50">双栈</text>
+            <text class="tp-host" x="326" y="50" text-anchor="end">{{.Entry}}:23456</text>
+            <rect class="tp-box" x="0.5" y="74.5" width="339" height="43" rx="7"/>
+            <text class="tp-label" x="14" y="100">仅 IPv6</text>
+            <text class="tp-host" x="326" y="100" text-anchor="end">v6-{{.Entry}}:23456</text>
+
+            <path class="tp-link" d="M170 118 C170 179 52 179 52 240"/>
+            <path class="tp-link" d="M170 118 L170 240"/>
+            <path class="tp-link-down" d="M170 118 C170 179 288 179 288 240"/>
+
+            <text class="tp-col" x="0" y="232">中转服务器</text>
+            <rect class="tp-box" x="0.5" y="240.5" width="103" height="59" rx="7"/>
+            <circle class="tp-dot-ok" cx="24" cy="262" r="4"/>
+            <text class="tp-name" x="34" y="266.5">SRV-01</text>
+            <text class="tp-meta-ok" x="52" y="288" text-anchor="middle">在线</text>
+            <rect class="tp-box" x="118.5" y="240.5" width="103" height="59" rx="7"/>
+            <circle class="tp-dot-ok" cx="142" cy="262" r="4"/>
+            <text class="tp-name" x="152" y="266.5">SRV-02</text>
+            <text class="tp-meta-ok" x="170" y="288" text-anchor="middle">在线</text>
+            <rect class="tp-box-down" x="236.5" y="240.5" width="103" height="59" rx="7"/>
+            <circle class="tp-dot-down" cx="260" cy="262" r="4"/>
+            <text class="tp-name" x="270" y="266.5">SRV-03</text>
+            <text class="tp-meta-down" x="288" y="288" text-anchor="middle">故障 · 已避开</text>
+
+            <path class="tp-link-main" d="M52 300 C52 334 170 334 170 364"/>
+            <path class="tp-link-main" d="M170 300 L170 364"/>
+            <path class="tp-link-down" d="M288 300 C288 334 170 334 170 364"/>
+            <path class="tp-arrow" d="M165 364 L170 371 L175 364 Z"/>
+
+            <rect class="tp-box-accent" x="60.5" y="372.5" width="219" height="75" rx="7"/>
+            <text class="tp-label" x="170" y="396" text-anchor="middle">你的服务器 · 任意公网地址</text>
+            <text class="tp-host" x="170" y="420" text-anchor="middle">203.0.113.24:443</text>
+            <text class="tp-label" x="170" y="438" text-anchor="middle">TCP + UDP</text>
+          </svg>
+          <figcaption id="topo-cap">示意图：同一条规则的各个入口都转发到你的目标。某台服务器故障时，新连接会自动走其他在线服务器。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 卖点 -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">功能</span>
+          <h2 class="section-title" id="features-title">只管端口和目标，一条规则就能用</h2>
+          <p class="section-lead">你只需要决定端口和目标，转发服务器、入口域名、防火墙和容灾切换都由我们维护。</p>
+        </div>
+        <ul class="features">
+          <li class="feature">
+            <span class="feature-key">TCP + UDP</span>
+            <h3>两种协议一起转发</h3>
+            <p>每个端口对应一条规则，TCP 和 UDP 同时转发。网页、游戏联机、语音通话等需要 UDP 的应用也能直接用。</p>
+          </li>
+          <li class="feature">
+            <span class="feature-key">3 个入口</span>
+            <h3>双栈、仅 IPv4、仅 IPv6</h3>
+            <p>默认入口同时支持 IPv4 和 IPv6；只想走 IPv4 或 IPv6 时，改用 v4- 或 v6- 开头的入口即可。</p>
+          </li>
+          <li class="feature">
+            <span class="feature-key">多服务器</span>
+            <h3>故障自动避开</h3>
+            <p>多台中转服务器同时承载你的规则。其中一台出现故障时会被自动避开，不需要你改任何配置。</p>
+          </li>
+          <li class="feature">
+            <span class="feature-key">1 分钟</span>
+            <h3>免去自己配置</h3>
+            <p>不用自己买服务器、配防火墙和 iptables，也不用盯着故障和流量。添加规则 1 分钟内生效。</p>
+          </li>
+          <li class="feature">
+            <span class="feature-key">10001–55000</span>
+            <h3>端口自己挑，目标随便填</h3>
+            <p>在 10001–55000 之间选一个没被占用的端口；目标可以是任意公网 IP 或域名，端口任意。</p>
+          </li>
+          <li class="feature">
+            <span class="feature-key">1–5000 Mbps</span>
+            <h3>每条规则单独限速</h3>
+            <p>每条规则可以设置 1–5000 Mbps 的限速，默认 5000 Mbps（5 Gbps），方便控制单个应用的带宽和流量用量。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 步 -->
+    <section class="section" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">使用步骤</span>
+          <h2 class="section-title" id="steps-title">四步开始转发</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>注册账号</h3>
+            <p>用邮箱注册。免费账户可以先在监控页看各台服务器的实时带宽。</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>选套餐并付款</h3>
+            <p>包月套餐可买 1、3、6、12 个月；按流量套餐没有月费，按 TB 买流量。支付宝或微信扫码付款。</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>添加转发规则</h3>
+            <p>选一个端口，填目标地址和端口，按需设置限速。保存后 1 分钟内生效。</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>连接入口地址</h3>
+            <p>客户端连接「入口地址:端口」，只想走 IPv6 时改用 <code>v6-</code> 开头的入口。入口地址登录后在面板里显示。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 价格 -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">价格</span>
+          <h2 class="section-title" id="pricing-title">包月或按流量</h2>
+          <p class="section-lead">包月套餐有固定的每月流量，可买 1、3、6、12 个月，每月 1 号（北京时间）清零。按流量套餐没有月费，流量按 TB 买，每次买的流量 30 天内有效，可以多次买，先用快到期的。流量都按上传加下载合计，所有规则共用。</p>
+        </div>
+        <ul class="pricing cols-{{.PlanCount}}">
+          {{range .Plans}}{{if .Free}}<li class="price-card is-free">
+            <h3 class="price-name">{{.Name}}</h3>
+            <p class="price-amount"><span class="num">¥{{.PriceYuan}}</span></p>
+            <dl class="price-specs">
+              <div class="price-spec"><dt>转发端口</dt><dd><span class="num">{{.Ports}}</span> 个</dd></div>
+              <div class="price-spec"><dt>每月流量</dt><dd>—</dd></div>
+              <div class="price-spec"><dt>可用功能</dt><dd>服务器带宽监控</dd></div>
+            </dl>
+            <a class="btn" href="/app/#/register">免费注册</a>
+          </li>
+          {{else if .Metered}}<li class="price-card">
+            <h3 class="price-name">{{.Name}}</h3>
+            <p class="price-amount"><span class="num">¥{{.PriceYuan}}</span><span class="per">/TB</span></p>
+            <dl class="price-specs">
+              <div class="price-spec"><dt>转发端口</dt><dd><span class="num">{{.Ports}}</span> 个</dd></div>
+              <div class="price-spec"><dt>月费</dt><dd>没有</dd></div>
+              <div class="price-spec"><dt>流量</dt><dd>按 TB 买，0.5 TB 起，30 天有效</dd></div>
+              {{if .Tiers}}<div class="price-spec"><dt>多买优惠</dt><dd>{{range $i, $t := .Tiers}}{{if $i}}<br>{{end}}<span class="od-nowrap"><span class="num">{{$t.MinTB}}</span> TB 起 <span class="num">¥{{$t.Yuan}}</span>/TB</span>{{end}}</dd></div>{{end}}
+              {{if .RateCap}}<div class="price-spec"><dt>限速</dt><dd><span class="num">{{.RateCap}}</span> Mbps</dd></div>{{end}}
+              <div class="price-spec"><dt>流量用完</dt><dd>规则暂停，再买恢复</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="/app/#/register">选择{{.Name}}</a>
+          </li>
+          {{else}}<li class="price-card">
+            <h3 class="price-name">{{.Name}}</h3>
+            <p class="price-amount"><span class="num">¥{{.PriceYuan}}</span><span class="per">/月</span></p>
+            <dl class="price-specs">
+              <div class="price-spec"><dt>转发端口</dt><dd><span class="num">{{.Ports}}</span> 个</dd></div>
+              <div class="price-spec"><dt>每月流量</dt><dd>{{if .TrafficTB}}<span class="num">{{.TrafficTB}}</span> TB{{else}}不限{{end}}</dd></div>
+              {{if .RateCap}}<div class="price-spec"><dt>限速</dt><dd><span class="num">{{.RateCap}}</span> Mbps</dd></div>{{end}}
+              <div class="price-spec"><dt>流量重置</dt><dd class="od-nowrap">{{if .Reset}}<span class="num">¥{{.Reset}}</span>/次{{else}}—{{end}}</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="/app/#/register">选择{{.Name}}</a>
+          </li>
+          {{end}}{{end}}
+        </ul>
+        <p class="pricing-note">包月套餐的流量用完后可以买流量重置，价格见各套餐，付款后本月已用流量清零。包月期间买的按流量流量会先存着，包月到期后接着用。有限速的套餐，账号下所有规则在每台服务器上合计不超过这个速度。</p>
+      </div>
+    </section>
+
+    <!-- 所有付费套餐都包含 -->
+    <section class="section" id="included" aria-labelledby="included-title">
+      <div class="container included">
+        <div class="section-head">
+          <span class="kicker">套餐说明</span>
+          <h2 class="section-title" id="included-title">所有付费套餐都包含</h2>
+          <p class="section-lead">套餐之间只有端口数和流量的买法不同，功能完全一样。</p>
+        </div>
+        <div>
+          <ul class="included-list">
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>每条规则 TCP 与 UDP 同时转发</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>双栈、仅 IPv4、仅 IPv6 三个入口</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>多台中转服务器同时服务，故障自动避开</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>端口在 10001–55000 之间自选</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>目标为任意公网 IP 或域名</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>一条规则可填多个目标，支持随机、从上到下、IP 哈希三种分配方式</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>可向目标发送 Proxy Protocol（v1/v2），拿到用户真实 IP</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>改动 1 分钟内生效</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>每条规则自设限速 1–5000 Mbps</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>实时带宽、本月流量和 24 小时曲线</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>流量用完可随时买流量重置或流量</span></li>
+            <li><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>包月到期后 7 天内续费可恢复规则</span></li>
+          </ul>
+          <p class="included-note">所有用户共享服务器带宽，不承诺独享带宽。禁止将本服务用于任何违法用途。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="section-head">
+          <span class="kicker">常见问题</span>
+          <h2 class="section-title" id="faq-title">购买前常被问到的问题</h2>
+          <p class="section-lead">流量、入口、付款和到期规则都在这里。</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Realm 转发是做什么的？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>这是一个端口转发服务：发到转发服务器某个端口的 TCP 和 UDP 流量，会被原样转发到你指定的目标地址和端口。你可以把它当成一个由我们维护的中转入口。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>和自己搭中转有什么区别？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>自己搭需要买服务器、放行防火墙、写 iptables 或 realm 配置，还要自己盯着流量和故障。用这里只需要添加一条规则；入口同时有 IPv4 和 IPv6 地址，所有用户共享服务器带宽，监控页可以看到每台服务器的实时占用。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>流量怎么算？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>上传和下载合计，账号下所有规则的流量加在一起算。包月套餐每月 1 号 00:00（北京时间）清零，面板里会显示本月已用、总额和下次清零时间。按流量套餐从你买的流量里扣，面板里会显示剩余多少。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>流量用完了怎么办？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer">
+              <p>流量用完后，规则会自动暂停，不会额外扣费，规则也不会被删除。</p>
+              <p>包月套餐：可以随时在面板购买「流量重置」，价格见上面各套餐的「流量重置」。付款后本月已用流量清零，规则 1 分钟内恢复；也可以不买，等下月 1 号自动清零。</p>
+              <p>按流量套餐：再买流量，规则 1 分钟内恢复。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>几个入口地址有什么区别？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>以示例入口 <code>{{.Entry}}</code> 为例：它是双栈入口，同时有 IPv4 和 IPv6 地址，只有 IPv4 的网络也能直接用。需要固定走一种时，可以在面板里另外添加仅 IPv4（<code>v4-</code> 开头）或仅 IPv6（<code>v6-</code> 开头）的入口，比如手机流量走 IPv6 不稳时用仅 IPv4 的。实际的入口地址登录后在面板里显示。几个入口用同一个端口，转发到同一个目标。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>端口可以自己选吗？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>可以。在 10001–55000 之间任选一个没被其他用户占用的端口，每个端口对应一条规则。套餐的端口数就是你最多能添加的规则数。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>目标地址可以填什么？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>任意公网 IP（IPv4 或 IPv6）或域名，加上目标端口。如果填写的域名解析失败，规则会在面板里标为「异常」，并显示原因。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>某台服务器出故障会怎样？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>多台中转服务器同时服务你的规则，故障的服务器会被自动避开，新连接由其他在线服务器承载，你不需要改任何配置。已经建立在故障服务器上的连接需要客户端重新连接。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>带宽是独享的吗？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>不是。所有用户共享服务器带宽，不承诺独享。每条规则可以自设 1–5000 Mbps 限速（默认 5000 Mbps），监控页可以看到每台服务器的实时占用。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>怎么付款？可以中途换套餐吗？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>支付宝或微信扫码付款，二维码 10 分钟内有效，过期可以刷新。包月套餐可买 1、3、6、12 个月；按流量套餐一次可以买 1–100 TB，多次买会累加。</p><p>两种套餐可以换：包月期间买的流量先存着不扣，包月到期后自动改用按流量套餐；按流量期间买包月，剩余流量也会保留到包月结束。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>套餐到期后会怎样？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>包月套餐到期后规则停用（有已购流量的话，会自动改用按流量套餐）。7 天内续费，规则会恢复；超过 7 天未续费，规则会被删除。按流量套餐没有到期时间。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>忘记密码怎么办？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>目前不支持自助找回，请联系管理员为你重置密码。登录后可以在「账号」页随时修改密码。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>有哪些禁止用途？<svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="faq-answer"><p>禁止将本服务用于任何违反法律法规的用途。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 id="cta-title">先注册，看看服务器带宽</h2>
+            <p>免费账户可以查看每台服务器的实时带宽。需要转发时再选套餐，扫码付款后马上就能添加规则。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="/app/#/register">免费注册</a>
+            <a class="btn btn-lg" href="/app/#/login">登录面板</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Realm 转发 首页">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-bg" width="32" height="32" rx="7"/><path class="bm-fg" d="M9 12.5h13l-4-4M23 19.5H10l4 4"/></svg>
+            <span>Realm 转发</span>
+          </a>
+          <p>TCP/UDP 端口转发 · 流量中转</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#features">功能</a></li>
+          <li><a href="#pricing">价格</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="/app/#/login">登录</a></li>
+          <li><a href="/app/#/register">注册</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">所有用户共享服务器带宽，不承诺独享。禁止将本服务用于任何违法用途。<br>© {{.Year}} Realm 转发</p>
+    </div>
+  </footer>
+</body>
+</html>

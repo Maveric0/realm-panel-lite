@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>控制面板 · Realm 转发</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151a22" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232550c8'/%3E%3Cpath d='M9 12.5h13l-4-4M23 19.5H10l4 4' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-auth="unknown">
+  <a class="skip-link" href="#main" data-action="skip">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/" aria-label="Realm 转发 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bm-bg" width="32" height="32" rx="7"/><path class="bm-fg" d="M9 12.5h13l-4-4M23 19.5H10l4 4"/></svg>
+        <span>Realm 转发</span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="面板导航"></nav>
+      <div class="topbar-end" id="topbar-end"></div>
+    </div>
+  </header>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="container">
+      <div class="page-head">
+        <div class="page-head-text">
+          <span class="sk sk-title"></span>
+          <span class="sk sk-line sk-w60"></span>
+        </div>
+      </div>
+      <div class="panel"><div class="sk-rows"><span class="sk sk-line sk-w80"></span><span class="sk sk-line sk-w60"></span><span class="sk sk-line sk-w40"></span></div></div>
+    </div>
+    <noscript><div class="container"><p class="alert alert-warn">面板需要启用 JavaScript 才能使用。</p></div></noscript>
+  </main>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <p class="drawer-title" id="drawer-title">导航</p>
+      <button type="button" class="icon-btn" data-action="drawer-close" aria-label="关闭导航">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" id="drawer-nav" aria-label="面板导航（手机）"></nav>
+    <div class="drawer-foot" id="drawer-foot"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN" data-phosphor="green" data-crt="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Realm 探针</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M6 22h4v-6h4v-6h4v9h4v-5h4' fill='none' stroke='%233ddc6a' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/probe.css">
+  <script src="/probe.js" defer></script>
+</head>
+<body>
+
+<!-- ============ 1. 密码页 ============ -->
+<section class="screen term" id="screen-login" aria-label="探针密码页" hidden>
+  <div class="login">
+    <header class="login-head">
+      <h1 class="login-title">Realm 探针</h1>
+      <p>只读监控终端 · <span id="probe-host"></span></p>
+      <p class="dim">这里显示所有转发服务器的实时状态，只能看，不能改。</p>
+    </header>
+    <hr class="rule">
+    <div class="login-log" id="login-log" role="status" aria-live="polite"></div>
+    <div class="login-form" id="login-form" role="form" aria-label="输入访问密码">
+      <div class="pw-row">
+        <label class="pw-label" for="pw">访问密码:</label>
+        <div class="pw-field" id="pw-field">
+          <span class="pw-mirror" aria-hidden="true"><span id="pw-mirror"></span><i class="pw-cur"></i></span>
+          <input class="pw-input" id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="login-log">
+        </div>
+        <button class="tb" type="button" id="pw-toggle" aria-pressed="false">[显示]</button>
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="remember" checked>
+        <span class="chk-box" aria-hidden="true"></span>
+        <span class="chk-text">在这台设备上记住 30 天</span>
+      </label>
+      <button class="tb btn-enter" type="button" id="btn-enter">[ 进入 ]</button>
+    </div>
+    <p class="login-foot" id="login-foot">密码由管理员提供。输错 5 次会暂停 5 分钟。</p>
+  </div>
+</section>
+
+<!-- ============ 2. 探针主页 ============ -->
+<section class="screen term probe" id="screen-probe" aria-label="探针主页" hidden>
+  <header class="t-top">
+    <div class="t-name"><h1>Realm 探针</h1><span class="dim nw">只读</span></div>
+    <span class="t-state" id="live-state" role="status"></span>
+    <span class="nw">更新 <span class="hi" id="clock">--:--:--</span> <span class="dim">香港时间</span></span>
+    <div class="t-acts">
+      <button class="tb" type="button" id="btn-ph" aria-label="切换磷光颜色">[磷光:绿]</button>
+      <button class="tb" type="button" id="btn-crt" aria-label="CRT 效果开关">[CRT:开]</button>
+      <button class="tb" type="button" id="btn-lock">[锁定]</button>
+    </div>
+  </header>
+
+  <div class="boot" id="probe-boot" aria-live="polite" hidden></div>
+
+  <main class="t-main" id="probe-main">
+    <p class="lost-bar" id="lost-bar" role="alert" hidden></p>
+
+    <div class="top-grid" id="top-grid">
+      <section class="box" aria-labelledby="h-ov">
+        <h2 class="box-t" id="h-ov">总览</h2>
+        <div class="ov">
+          <div class="ov-row">
+            <span class="ov-k">在线</span>
+            <span class="ov-v"><span data-b="ALL|on"></span><span class="unit">/ <span data-b="ALL|n"></span> 台</span></span>
+            <span class="barw"><span class="br">[</span><span class="bar bar-8" data-bar="ALL|on"><i class="bar-f"></i></span><span class="br">]</span></span>
+            <span class="pct dim" data-b="ALL|onp"></span>
+          </div>
+          <div class="ov-row">
+            <span class="ov-k">↓ 入站 rx</span>
+            <span class="ov-v"><span class="num" data-b="ALL|rxn"></span><span class="unit" data-b="ALL|rxu"></span></span>
+            <span class="barw"><span class="br">[</span><span class="bar" data-bar="ALL|rx"><i class="bar-f"></i><i class="bar-m"></i></span><span class="br">]</span></span>
+            <span class="pct" data-b="ALL|rxp"></span>
+          </div>
+          <div class="ov-row">
+            <span class="ov-k">↑ 出站 tx</span>
+            <span class="ov-v"><span class="num" data-b="ALL|txn"></span><span class="unit" data-b="ALL|txu"></span></span>
+            <span class="barw"><span class="br">[</span><span class="bar" data-bar="ALL|tx"><i class="bar-f"></i><i class="bar-m"></i></span><span class="br">]</span></span>
+            <span class="pct" data-b="ALL|txp"></span>
+          </div>
+          <p class="dim" data-b="ALL|capnote"></p>
+          <hr class="rule">
+          <div class="ov-stats">
+            <div class="od-stat"><span>今日流量</span><span data-b="ALL|today"></span><span>入站 + 出站</span></div>
+            <div class="od-stat"><span>本月流量</span><span data-b="ALL|month"></span><span>入站 + 出站</span></div>
+            <div class="od-stat"><span>24 小时峰值</span><span data-b="ALL|peak"></span><span data-b="ALL|peakat"></span></div>
+            <div class="od-stat"><span>需要注意</span><span><span data-b="ALL|att"></span> 项</span><span data-b="ALL|attw"></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="box" id="att-box" aria-labelledby="h-att">
+        <h2 class="box-t" id="h-att">需要注意</h2>
+        <div class="att-list" id="att-list"></div>
+      </section>
+      <p class="ok-line" id="ok-line" hidden><span class="st st-ok">[ OK ]</span><span class="hi">全部正常</span><span>服务器都在线，没有需要注意的事项。</span></p>
+    </div>
+
+    <section class="box" aria-labelledby="h-list">
+      <h2 class="box-t" id="h-list">服务器 <span id="list-count"></span></h2>
+      <div class="tools">
+        <div class="q-wrap">
+          <label class="tool-k" for="q">/ 搜索</label>
+          <input class="q" id="q" type="search" placeholder="名称或 IP" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="tool tool-region"><span class="tool-k">地区</span><div class="seg" id="seg-region" role="group" aria-label="按地区筛选"></div></div>
+        <div class="tool tool-status"><span class="tool-k">状态</span><div class="seg" id="seg-status" role="group" aria-label="按状态筛选"></div></div>
+        <div class="tool tool-sort"><label class="tool-k" for="sort">排序</label>
+          <select class="tsel" id="sort">
+            <option value="group">分组和地区</option><option value="bw">带宽</option><option value="load">负载</option><option value="cpu">CPU</option>
+          </select>
+        </div>
+        <div class="tool"><span class="tool-k">视图</span><div class="seg" role="group" aria-label="视图">
+          <button class="tb" type="button" data-set="view:table">表格</button><button class="tb" type="button" data-set="view:cards">卡片</button>
+        </div></div>
+      </div>
+      <p class="sum-line" id="sum-line"></p>
+      <div id="list"></div>
+    </section>
+
+    <section class="box" aria-labelledby="h-chart">
+      <h2 class="box-t" id="h-chart">24 小时带宽</h2>
+      <div class="chart-head">
+        <div class="tool"><label class="tool-k" for="chart-target">范围</label><select class="tsel" id="chart-target"></select></div>
+        <span class="lg"><i></i>入站 rx（柱）</span>
+        <span class="lg"><i class="tx"></i>出站 tx（亮格）</span>
+        <span class="dim">每格 15 分钟</span>
+      </div>
+      <div id="chart-main"></div>
+    </section>
+  </main>
+
+  <footer class="t-foot" id="t-foot">
+    <p class="say" id="say" role="status" aria-live="polite"></p>
+    <nav class="fk" aria-label="功能键">
+      <button class="fk-b" type="button" data-fk="F1"><kbd>F1</kbd><span class="fk-l">帮助</span></button>
+      <button class="fk-b" type="button" data-fk="F2"><kbd>F2</kbd><span class="fk-l">视图</span></button>
+      <button class="fk-b" type="button" data-fk="F3"><kbd>F3</kbd><span class="fk-l">搜索</span></button>
+      <button class="fk-b" type="button" data-fk="F4"><kbd>F4</kbd><span class="fk-l">筛选</span></button>
+      <button class="fk-b" type="button" data-fk="F5"><kbd>F5</kbd><span class="fk-l">排序</span></button>
+      <button class="fk-b" type="button" data-fk="F6"><kbd>F6</kbd><span class="fk-l">磷光</span></button>
+      <button class="fk-b" type="button" data-fk="F9"><kbd>F9</kbd><span class="fk-l">锁定</span></button>
+      <span class="fk-hint">/ 搜索 · j k 或 ↑ ↓ 选行 · 回车 详情 · Esc 关闭</span>
+    </nav>
+  </footer>
+
+  <!-- 详情抽屉 -->
+  <dialog class="t-dlg t-dlg-side" id="dlg-detail" aria-labelledby="detail-title">
+    <div class="dlg-h">
+      <h2 id="detail-title"></h2>
+      <button class="tb" type="button" data-close>[Esc 关闭]</button>
+    </div>
+    <div class="dlg-b" id="detail-body"></div>
+  </dialog>
+
+  <!-- 帮助 -->
+  <dialog class="t-dlg t-dlg-c" id="dlg-help" aria-labelledby="help-title">
+    <div class="dlg-h"><h2 id="help-title">帮助</h2><button class="tb" type="button" data-close>[Esc 关闭]</button></div>
+    <div class="dlg-b">
+      <section class="dlg-sec"><h3>按键</h3>
+        <dl class="keys">
+          <dt>F1</dt><dd>打开这页帮助</dd>
+          <dt>F2</dt><dd>表格视图 / 卡片视图</dd>
+          <dt>F3 或 /</dt><dd>搜索名称或 IP</dd>
+          <dt>F4</dt><dd>按地区、状态筛选</dd>
+          <dt>F5</dt><dd>换一种排序</dd>
+          <dt>F6</dt><dd>磷光绿 / 琥珀</dd>
+          <dt>F9</dt><dd>锁定，回到密码页</dd>
+          <dt>j k 或 ↑ ↓</dt><dd>移动选中的服务器</dd>
+          <dt>回车</dt><dd>打开选中服务器的详情</dd>
+          <dt>Esc</dt><dd>关闭窗口；没有窗口时清除搜索和筛选</dd>
+          <dt>← →</dt><dd>焦点在 24 小时图上时逐格读数</dd>
+        </dl>
+      </section>
+      <section class="dlg-sec"><h3>状态</h3>
+        <dl class="keys">
+          <dt><span class="st st-ok">[ OK ]</span></dt><dd>正常</dd>
+          <dt><span class="st st-busy">[BUSY]</span></dt><dd>繁忙：负载达到 75%</dd>
+          <dt><span class="st st-warn">[WARN]</span></dt><dd>注意：比如临时端口用到 80%</dd>
+          <dt><span class="st st-fail">[FAIL]</span></dt><dd>被墙：从大陆连不上</dd>
+          <dt><span class="st st-down">[DOWN]</span></dt><dd>离线：40 秒没有上报</dd>
+        </dl>
+      </section>
+      <section class="dlg-sec"><h3>读数</h3>
+        <dl class="keys">
+          <dt>rx / tx</dt><dd>入站 / 出站带宽，每秒一个读数</dd>
+          <dt>负载</dt><dd>入站、出站里较大的一个 ÷ 带宽上限；条上的竖线是 75% 繁忙线</dd>
+          <dt>端口</dt><dd>临时端口使用率，出站连接用的端口池用了多少</dd>
+          <dt>大陆 v4 / v6</dt><dd>从这台机器连一组大陆地址，有几个答复；答复太少就算被墙</dd>
+          <dt>延迟</dt><dd>从每台服务器向大陆电信、联通、移动 × 北京、上海、广东共 9 个地址发起 TCP 连接所花的时间（毫秒）。每分钟测一次，连不上或超过 3 秒记为「超时」。</dd>
+          <dt>三网最低延迟</dt><dd>表格里只放三网各自最好的一个数；数字后面带 ! 表示这一网有地址超时。完整的 3 × 3 矩阵在卡片和详情里。</dd>
+          <dt>延迟的地址</dt><dd>来自 Zstatic CDN 的节点目录，节点可能调整或下线，所以个别格子会长期「超时」。延迟仅供参考。</dd>
+        </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- 筛选 -->
+  <dialog class="t-dlg t-dlg-c" id="dlg-filter" aria-labelledby="filter-title">
+    <div class="dlg-h"><h2 id="filter-title">筛选与排序</h2><button class="tb" type="button" data-close>[Esc 关闭]</button></div>
+    <div class="dlg-b">
+      <section class="dlg-sec"><h3>地区</h3><div class="opt-list" id="flt-region" role="group" aria-label="地区"></div></section>
+      <section class="dlg-sec"><h3>状态</h3><div class="opt-list" id="flt-status" role="group" aria-label="状态"></div></section>
+      <section class="dlg-sec"><h3>排序</h3><div class="opt-list" id="flt-sort" role="group" aria-label="排序"></div></section>
+      <div class="od-cluster"><button class="tb" type="button" id="flt-clear">[清除筛选]</button><button class="tb" type="button" data-close>[完成]</button></div>
+    </div>
+  </dialog>
+</section>
+
+<noscript><p class="term noscript">探针需要开启 JavaScript 才能显示。</p></noscript>
+</body>
+</html>
